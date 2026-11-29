@@ -21,58 +21,63 @@ File name	Purpose
 logic_gates.v	Logic-gate RTL
 logic_gates_tb.v	All input combinations and VCD generation
  # Verilog  Program
-// gedit half_add_sub.v
-module half_adder (
-    input  wire A,
-    input  wire B,
-    output wire Sum,
-    output wire Carry
+```
+// gedit basic_gates.v
+
+module basic_gates (
+    input  wire a,
+    input  wire b,
+    output wire y_and,
+    output wire y_or,
+    output wire y_not
 );
-    assign Sum   = A ^ B;   // XOR
-    assign Carry = A & B;   // AND
+
+    assign y_and = a & b;   // AND gate
+    assign y_or  = a | b;   // OR gate
+    assign y_not = ~a;      // NOT gate (inverter)
+
 endmodule
+```
+
 # **Test Bench Program**
-// gedit tb3.v
-module tb3;
-    reg A, B;
-    wire Sum, Carry;
-    wire Diff, Borrow;
- 
-    // Instantiate the Half Adder
-    half_adder ha_uut (
-        .A(A),
-        .B(B),
-        .Sum(Sum),
-        .Carry(Carry)
+
+```
+module tb2;
+
+    reg a, b;
+    wire y_and, y_or, y_not;
+
+    // Instantiate the design under test (DUT)
+    basic_gates uut (
+        .a(a),
+        .b(b),
+        .y_and(y_and),
+        .y_or(y_or),
+        .y_not(y_not)
     );
- 
-    // Instantiate the Half Subtractor
-    half_subtractor hs_uut (
-        .A(A),
-        .B(B),
-        .Diff(Diff),
-        .Borrow(Borrow)
-    );
- 
+
     initial begin
         // ---- VCD dump setup ----
-        $dumpfile("half_add_sub.vcd");   // name of the VCD file to be generated
-        $dumpvars(0, tb3);                // dump all signals in this testbench hierarchy
- 
+        $dumpfile("basic_gates.vcd");   // name of the VCD file to be generated
+        $dumpvars(0, tb2);               // dump all signals in this testbench hierarchy
+
         // ---- Apply all 4 input combinations ----
-        $monitor("Time=%0t A=%b B=%b | Sum=%b Carry=%b | Diff=%b Borrow=%b",
-                   $time, A, B, Sum, Carry, Diff, Borrow);
-        A = 0; B = 0; #10;
-        A = 0; B = 1; #10;
-        A = 1; B = 0; #10;
-        A = 1; B = 1; #10;
- 
+        $monitor("Time=%0t a=%b b=%b | AND=%b OR=%b NOT(a)=%b", $time, a, b, y_and, y_or, y_not);
+
+        a = 0; b = 0; #10;
+        a = 0; b = 1; #10;
+        a = 1; b = 0; #10;
+        a = 1; b = 1; #10;
+
         #10 $finish;
+#10;
+    end
 
+endmodule
+```
 
 
  
-<img width="940" height="318" alt="image" src="https://github.com/user-attachments/assets/8a343bdb-ffb4-4aac-8b88-cf59eca374a8" />
 
 # Simulation Procedure
 STEP 1 – Open Terminal
@@ -122,8 +127,7 @@ Y_NOT = A'
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
 Output
 # OUTPUT
-<img width="1600" height="808" alt="WhatsApp Image 2026-11-29 at 2 27 43 PM" src="https://github.com/user-attachments/assets/bd5d3df2-e692-416b-be93-fb44f551ca5e" />
-
+<img width="1600" height="808" alt="ex2" src="https://github.com/user-attachments/assets/4c8d78e8-97df-4974-8a93-fc215de03a03" />
 
  
 # Viva-Voce Questions
